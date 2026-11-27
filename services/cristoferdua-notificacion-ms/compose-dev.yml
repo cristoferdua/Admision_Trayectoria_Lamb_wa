@@ -1,0 +1,18 @@
+name: cristoferdua-notificacion-dev
+
+services:
+  postgres-notificacion-dev:
+    image: postgres:16-alpine
+    container_name: cristoferdua-postgres-notificacion-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lamb_notificacion_db
+      POSTGRES_USER: lamb
+      POSTGRES_PASSWORD: lamb
+    ports:
+      - "15437:5432"
+    volumes:
+      - cristoferdua_notificacion_dev_data:/var/lib/postgresql/data
+
+volumes:
+  cristoferdua_notificacion_dev_data:
